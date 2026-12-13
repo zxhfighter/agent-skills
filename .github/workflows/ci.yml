@@ -1,0 +1,26 @@
+name: Offline Validation & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync workspace dependencies
+        run: uv sync --extra all
+
+      - name: Validate skills & Codex policies
+        run: uv run python scripts/validate_skills.py
+
+      - name: Run offline unit tests
+        run: uv run pytest -m "not integration"

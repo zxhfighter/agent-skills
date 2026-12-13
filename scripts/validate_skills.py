@@ -32,28 +32,45 @@ FORBIDDEN_PATH_PATTERNS = [
 TEXT_SCAN_SUFFIXES = {".py", ".md", ".ts", ".js", ".mjs", ".json", ".sh"}
 
 
-def _iter_repo_files(repo_root: pathlib.Path, entry: pathlib.Path) -> list[pathlib.Path]:
-    """List tracked + unignored files under `entry` via git so local ignored dev deps (e.g. node_modules) are skipped."""
-    rel = entry.relative_to(repo_root)
-    if (repo_root / ".git").exists():
-        res = subprocess.run(
-            ["git", "-C", str(repo_root), "ls-files", "--cached", "--others", "--exclude-standard", "--", str(rel)],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if res.returncode == 0:
-            files = []
-            for line in res.stdout.splitlines():
-                line = line.strip()
-                if not line:
-                    continue
-                p = repo_root / line
-                if p.exists() and p.is_file():
-                    files.append(p)
-            return files
+ALLOWED_ENV_TEMPLATES = {".env.example", ".env.sample", ".env.template"}
 
-    # Fallback outside a git worktree: scan everything directly.
+
+def _is_forbidden_secret_file(path: pathlib.Path) -> bool:
+    name = path.name
+    if name in ALLOWED_ENV_TEMPLATES:
+        return False
+    if name == ".env" or name.startswith(".env."):
+        return True
+    return path.suffix in FORBIDDEN_FILE_SUFFIXES
+
+
+def _git_ls_files_z(repo_root: pathlib.Path, args: list[str]) -> list[pathlib.Path] | None:
+    if not (repo_root / ".git").exists():
+        return None
+    res = subprocess.run(
+        ["git", "-C", str(repo_root), "ls-files", "-z", *args],
+        capture_output=True,
+        check=False,
+    )
+    if res.returncode != 0:
+        return None
+    files: list[pathlib.Path] = []
+    for raw in res.stdout.split(b"\x00"):
+        if not raw:
+            continue
+        rel_str = raw.decode("utf-8", errors="surrogateescape")
+        p = repo_root / rel_str
+        if p.exists() and p.is_file():
+            files.append(p)
+    return files
+
+
+def _iter_repo_files(repo_root: pathlib.Path, entry: pathlib.Path) -> list[pathlib.Path]:
+    """List tracked + unignored files under `entry` via git -z (handles non-ASCII paths and skips gitignored dev deps)."""
+    rel = entry.relative_to(repo_root)
+    git_files = _git_ls_files_z(repo_root, ["--cached", "--others", "--exclude-standard", "--", str(rel)])
+    if git_files is not None:
+        return git_files
     return [p for p in entry.rglob("*") if p.is_file()]
 
 
@@ -70,6 +87,13 @@ def validate_repo(repo_root: pathlib.Path, *, check_codex_policy: bool = True) -
 
     if not skills_dir.is_dir():
         return [f"skills/ directory not found at {skills_dir}"], 0, 0
+
+    # Check all tracked/staged files across the entire repo (including root) for leaked secret/session files
+    tracked_all = _git_ls_files_z(repo_root, ["--cached"])
+    if tracked_all is not None:
+        for p in tracked_all:
+            if _is_forbidden_secret_file(p):
+                errors.append(f"[repo] Forbidden tracked secret/session file: {p.relative_to(repo_root)}")
 
     for entry in sorted(skills_dir.iterdir()):
         if not entry.is_dir() or entry.name.startswith("."):

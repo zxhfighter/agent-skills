@@ -81,6 +81,38 @@ description: demo web skill
     assert any("tmp-eval-output" in e for e in errors2)
 
 
+def test_validate_scans_chinese_filenames_and_catches_tracked_root_dotenv(tmp_path: pathlib.Path) -> None:
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_text(".env\n!.env.example\n", encoding="utf-8")
+    (tmp_path / ".env.example").write_text("INVEST_DATA_DIR=~/.local/share/agent-skills/invest\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", ".env.example"], check=True)
+
+    _write_skill(
+        tmp_path,
+        "cn-doc",
+        """
+name: cn-doc
+description: skill with Chinese resource filename
+""",
+    )
+    # Valid .env.example passes; Chinese resource file with legacy path MUST be scanned (not skipped by git quoting).
+    cn_ref = tmp_path / "skills" / "cn-doc" / "参考说明.md"
+    cn_ref.write_text("旧路径 ~/.hermes/skills/old\n", encoding="utf-8")
+
+    errors, count, _ = validate_repo(tmp_path, check_codex_policy=False)
+    assert count == 1
+    assert any("参考说明.md" in e and "Legacy path" in e for e in errors)
+    assert not any(".env.example" in e for e in errors)
+
+    # Force-staged root .env MUST be caught by repo-wide secret scan.
+    cn_ref.write_text("clean content\n", encoding="utf-8")
+    (tmp_path / ".env").write_text("SECRET=123\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "-f", ".env"], check=True)
+
+    errors_env, _, _ = validate_repo(tmp_path, check_codex_policy=False)
+    assert any("Forbidden tracked secret/session file: .env" in e for e in errors_env)
+
+
 def test_sync_codex_policy_preserves_custom_keys_in_openai_yaml(tmp_path: pathlib.Path) -> None:
     md = _write_skill(
         tmp_path,
@@ -129,3 +161,41 @@ description: now auto-trigger
     data_after = yaml.safe_load(openai_yaml.read_text(encoding="utf-8"))
     assert data_after["interface"]["display_name"] == "Demo Skill"
     assert "policy" not in data_after
+
+
+def test_sync_codex_policy_preserves_custom_keys_even_when_mark_comment_kept(tmp_path: pathlib.Path) -> None:
+    from sync_codex_policy import MARK
+
+    _write_skill(
+        tmp_path,
+        "marked-skill",
+        """
+name: marked-skill
+description: explicit skill
+disable-model-invocation: true
+""",
+    )
+    sync_codex_policies(tmp_path, check=False)
+    openai_yaml = tmp_path / "skills" / "marked-skill" / "agents" / "openai.yaml"
+    assert openai_yaml.read_text(encoding="utf-8").startswith(MARK)
+
+    # User appends custom interface metadata while leaving the generated MARK comment at top.
+    openai_yaml.write_text(
+        openai_yaml.read_text(encoding="utf-8") + "interface:\n  display_name: Marked Custom\n",
+        encoding="utf-8",
+    )
+
+    # Toggle back to auto-trigger -> must NOT delete file; must preserve interface and drop policy.
+    _write_skill(
+        tmp_path,
+        "marked-skill",
+        """
+name: marked-skill
+description: now auto-trigger
+""",
+    )
+    sync_codex_policies(tmp_path, check=False)
+    assert openai_yaml.is_file()
+    data = yaml.safe_load(openai_yaml.read_text(encoding="utf-8"))
+    assert data == {"interface": {"display_name": "Marked Custom"}}
+

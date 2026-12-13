@@ -60,9 +60,15 @@ def is_managed_by_repo(resolved_target: pathlib.Path, skills_root: pathlib.Path)
         return False
 
 
-def is_legacy_openclaw_target(resolved_target: pathlib.Path) -> bool:
-    """Return True if resolved_target belongs to a legacy ali-openclaw checkout."""
-    return "ali-openclaw" in resolved_target.parts
+def is_under_legacy_roots(resolved_target: pathlib.Path, legacy_roots: list[pathlib.Path]) -> bool:
+    """Return True iff resolved_target is inside one of the explicitly provided legacy repo roots."""
+    for root in legacy_roots:
+        try:
+            resolved_target.relative_to(root)
+            return True
+        except ValueError:
+            continue
+    return False
 
 
 def discover_skills(repo_root: pathlib.Path) -> dict[str, pathlib.Path]:
@@ -78,12 +84,13 @@ def plan_sync(
     repo_root: pathlib.Path,
     target_dir: pathlib.Path,
     *,
-    prune_old_openclaw: bool = True,
+    legacy_roots: list[pathlib.Path] | None = None,
     force: bool = False,
 ) -> list[SyncAction]:
     """Build a deterministic sync plan shared by dry-run and real execution."""
     repo_root = repo_root.resolve()
     skills_root = (repo_root / "skills").resolve()
+    resolved_legacy_roots = [p.expanduser().resolve(strict=False) for p in (legacy_roots or [])]
     desired = discover_skills(repo_root)
     actions: list[SyncAction] = []
 
@@ -107,14 +114,14 @@ def plan_sync(
                         reason="stale link from this repo",
                     )
                 )
-            elif prune_old_openclaw and is_legacy_openclaw_target(resolved_target):
+            elif resolved_legacy_roots and is_under_legacy_roots(resolved_target, resolved_legacy_roots):
                 actions.append(
                     SyncAction(
                         kind="remove",
                         name=item.name,
                         dst=item,
                         existing_target=resolved_target,
-                        reason="legacy ali-openclaw link",
+                        reason="legacy repo link",
                     )
                 )
 
@@ -129,10 +136,10 @@ def plan_sync(
                 continue
 
             managed = is_managed_by_repo(resolved_target, skills_root)
-            legacy = prune_old_openclaw and is_legacy_openclaw_target(resolved_target)
+            legacy = bool(resolved_legacy_roots) and is_under_legacy_roots(resolved_target, resolved_legacy_roots)
             if managed or legacy or force:
                 reason = (
-                    "relink legacy ali-openclaw"
+                    "relink legacy repo"
                     if legacy
                     else "update managed link"
                     if managed
@@ -229,13 +236,13 @@ def sync_target(
     target_dir: pathlib.Path,
     *,
     dry_run: bool = False,
-    prune_old_openclaw: bool = True,
+    legacy_roots: list[pathlib.Path] | None = None,
     force: bool = False,
 ) -> dict[str, int]:
     actions = plan_sync(
         repo_root,
         target_dir,
-        prune_old_openclaw=prune_old_openclaw,
+        legacy_roots=legacy_roots,
         force=force,
     )
     return apply_plan(target_dir, actions, dry_run=dry_run)
@@ -256,9 +263,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying filesystem")
     parser.add_argument(
-        "--keep-openclaw",
-        action="store_true",
-        help="Do not prune or relink legacy symlinks pointing into ali-openclaw",
+        "--legacy-root",
+        dest="legacy_roots",
+        action="append",
+        type=pathlib.Path,
+        default=[],
+        help="Explicit legacy repository root whose symlinks may be pruned or relinked (repeatable)",
     )
     parser.add_argument(
         "--force",
@@ -273,7 +283,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root,
             args.target_dir.expanduser(),
             dry_run=args.dry_run,
-            prune_old_openclaw=not args.keep_openclaw,
+            legacy_roots=args.legacy_roots,
             force=args.force,
         )
         return 0
@@ -284,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root,
             TARGETS[key],
             dry_run=args.dry_run,
-            prune_old_openclaw=not args.keep_openclaw,
+            legacy_roots=args.legacy_roots,
             force=args.force,
         )
     return 0

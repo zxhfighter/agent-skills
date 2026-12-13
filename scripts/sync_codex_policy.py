@@ -89,17 +89,13 @@ def sync_codex_policies(repo_root: pathlib.Path, *, check: bool = False) -> tupl
     for path in sorted(skills_dir.glob("*/agents/openai.yaml")):
         if path in want:
             continue
-        raw_text = path.read_text(encoding="utf-8")
         existing = _load_existing_yaml(path)
         if existing is None:
             continue
 
         policy = existing.get("policy")
         has_managed_flag = isinstance(policy, dict) and policy.get("allow_implicit_invocation") is False
-        only_managed = (
-            raw_text.startswith(MARK)
-            or (set(existing.keys()) == {"policy"} and policy == {"allow_implicit_invocation": False})
-        )
+        only_managed = set(existing.keys()) == {"policy"} and policy == {"allow_implicit_invocation": False}
 
         if only_managed:
             if check:

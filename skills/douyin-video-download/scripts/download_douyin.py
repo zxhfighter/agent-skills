@@ -14,10 +14,12 @@ Two jobs, matching SKILL.md's workflow:
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -122,31 +124,48 @@ def download_direct(url: str, output: Path, referer: str = "none") -> Dict[str, 
     output.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers=headers)
     total = 0
-    with urllib.request.urlopen(req, timeout=120) as resp, open(output, "wb") as fh:
-        while True:
-            chunk = resp.read(1024 * 1024)
-            if not chunk:
-                break
-            fh.write(chunk)
-            total += len(chunk)
+    tmp_path: Optional[Path] = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="wb",
+            dir=output.parent,
+            prefix=f".{output.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            tmp_path = Path(fh.name)
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    fh.write(chunk)
+                    total += len(chunk)
+            fh.flush()
+            os.fsync(fh.fileno())
 
-    with open(output, "rb") as fh:
-        prefix = fh.read(512)
-    if looks_like_html(prefix):
-        output.unlink(missing_ok=True)
-        raise ValueError(
-            "Downloaded an HTML error page instead of a video (likely ACCESS "
-            "DENIED). Check the Referer rule and fetch a fresh direct URL."
-        )
-    if not has_ftyp_header(output):
-        output.unlink(missing_ok=True)
-        raise ValueError("Downloaded file has no MP4 ftyp header; not a valid MP4.")
+        with open(tmp_path, "rb") as fh:
+            prefix = fh.read(512)
+        if looks_like_html(prefix):
+            raise ValueError(
+                "Downloaded an HTML error page instead of a video (likely ACCESS "
+                "DENIED). Check the Referer rule and fetch a fresh direct URL."
+            )
+        if not has_ftyp_header(tmp_path):
+            raise ValueError("Downloaded file has no MP4 ftyp header; not a valid MP4.")
+
+        probe = probe_file(tmp_path)
+        os.replace(tmp_path, output)
+        tmp_path = None
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
 
     return {
         "output_path": str(output),
         "video_id": parse_video_id(url),
         "bytes": total,
-        "probe": probe_file(output),
+        "probe": probe,
     }
 
 

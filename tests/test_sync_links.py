@@ -59,10 +59,15 @@ def test_preserves_third_party_symlink_conflict(tmp_path: pathlib.Path) -> None:
     assert (target_dir / "external-only").resolve() == ext_other.resolve()
 
 
-def test_handles_relative_broken_and_legacy_openclaw_symlinks(tmp_path: pathlib.Path) -> None:
+def test_handles_relative_broken_and_explicit_legacy_root_symlinks(tmp_path: pathlib.Path) -> None:
     mod = _load_sync_links()
     repo = tmp_path / "agent-skills"
     alpha_src = _make_skill(repo / "skills", "alpha")
+    beta_src = _make_skill(repo / "skills", "beta")
+
+    legacy_repo = tmp_path / "ali-openclaw"
+    unrelated_same_name = tmp_path / "thirdparty" / "ali-openclaw"
+    unrelated_beta = _make_skill(unrelated_same_name / "skills", "unrelated-keep")
 
     target_dir = tmp_path / "host-skills"
     target_dir.mkdir()
@@ -74,28 +79,35 @@ def test_handles_relative_broken_and_legacy_openclaw_symlinks(tmp_path: pathlib.
     # 2. Broken/stale symlink pointing to deleted skill inside our repo -> should be removed.
     (target_dir / "deleted-skill").symlink_to(repo / "skills" / "deleted-skill")
 
-    # 3. Legacy ali-openclaw link for deleted skill -> should be removed.
-    (target_dir / "old-only").symlink_to(tmp_path / "ali-openclaw" / "skills" / "old-only")
+    # 3. Legacy link inside explicit legacy_repo for deleted skill -> should be removed when legacy_roots is passed.
+    (target_dir / "old-only").symlink_to(legacy_repo / "skills" / "old-only")
 
-    # 4. Legacy ali-openclaw link for migrated skill -> should be relinked.
-    beta_src = _make_skill(repo / "skills", "beta")
-    (target_dir / "beta").symlink_to(tmp_path / "ali-openclaw" / "skills" / "beta")
+    # 4. Legacy link inside explicit legacy_repo for migrated skill -> should be relinked when legacy_roots is passed.
+    (target_dir / "beta").symlink_to(legacy_repo / "skills" / "beta")
 
-    # Dry-run should not mutate anything.
-    dry_counts = mod.sync_target(repo, target_dir, dry_run=True)
+    # 5. Unrelated third-party checkout that happens to contain a directory named 'ali-openclaw' -> MUST stay untouched!
+    (target_dir / "unrelated-keep").symlink_to(unrelated_beta)
+
+    # Without --legacy-root, legacy_repo/beta is treated as a conflict and old-only is NOT touched.
+    no_legacy_counts = mod.sync_target(repo, target_dir, dry_run=True)
+    assert no_legacy_counts == {"created": 0, "updated": 0, "kept": 1, "removed": 1, "conflicts": 1}
+
+    # With explicit legacy_roots=[legacy_repo], dry-run previews exact migration while keeping unrelated-keep.
+    dry_counts = mod.sync_target(repo, target_dir, dry_run=True, legacy_roots=[legacy_repo])
     assert dry_counts == {"created": 0, "updated": 1, "kept": 1, "removed": 2, "conflicts": 0}
     assert (target_dir / "deleted-skill").is_symlink()
     assert (target_dir / "old-only").is_symlink()
 
     # Real run applies exact same plan.
-    real_counts = mod.sync_target(repo, target_dir, dry_run=False)
+    real_counts = mod.sync_target(repo, target_dir, dry_run=False, legacy_roots=[legacy_repo])
     assert real_counts == dry_counts
     assert not (target_dir / "deleted-skill").exists() and not (target_dir / "deleted-skill").is_symlink()
     assert not (target_dir / "old-only").exists() and not (target_dir / "old-only").is_symlink()
     assert (target_dir / "beta").resolve() == beta_src.resolve()
+    assert (target_dir / "unrelated-keep").resolve() == unrelated_beta.resolve()
 
     # Second run is completely idempotent.
-    second_counts = mod.sync_target(repo, target_dir, dry_run=False)
+    second_counts = mod.sync_target(repo, target_dir, dry_run=False, legacy_roots=[legacy_repo])
     assert second_counts == {"created": 0, "updated": 0, "kept": 2, "removed": 0, "conflicts": 0}
 
 
