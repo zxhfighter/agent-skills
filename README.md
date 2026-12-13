@@ -66,9 +66,9 @@ For Antigravity-specific harness conventions, see [docs/harness/antigravity.md](
 
 ---
 
-## Skills Catalog (28 Total)
+## Skills Catalog (29 Total)
 
-To keep agent startup context lean, **8 high-frequency query skills** are enabled for automatic model invocation, while the remaining **20 heavy analysis / specialized utility skills** set `disable-model-invocation: true` in `SKILL.md` frontmatter (and mirror `allow_implicit_invocation: false` to `agents/openai.yaml` via `scripts/sync_codex_policy.py`) for explicit invocation on demand.
+To keep agent startup context lean, **8 high-frequency query skills** are enabled for automatic model invocation, while the remaining **21 heavy analysis / specialized utility skills** set `disable-model-invocation: true` in `SKILL.md` frontmatter (and mirror `allow_implicit_invocation: false` to `agents/openai.yaml` via `scripts/sync_codex_policy.py`) for explicit invocation on demand.
 
 ### 1. Quantitative Investing & Market Analysis (16 Skills + Shared `packages/invest_core`)
 
@@ -91,7 +91,7 @@ To keep agent startup context lean, **8 high-frequency query skills** are enable
 | `diagnosing-stock-fundamentals` | Explicit | 5-dimension fundamental financial radar + CNINFO compliance screening | `invest_core` |
 | `china-otc-fund-analysis` | Explicit | China OTC fund liquidation risk screening and NAV/AUM lookup | `INVEST_DATA_DIR` |
 
-### 2. Web Extraction, Media Processing & Utilities (12 Skills)
+### 2. Web Extraction, Media Processing & Utilities (13 Skills)
 
 | Skill | Trigger | Responsibility | Runtime |
 | :--- | :---: | :--- | :--- |
@@ -105,6 +105,7 @@ To keep agent startup context lean, **8 high-frequency query skills** are enable
 | `svg-to-image` | Explicit | Batch local SVG rasterization to PNG/JPG (CairoSVG) | Python (`uv`) |
 | `cdp-video-verification` | Explicit | CDP screen recording + top HUD captions + TTS narrated verification videos | Python + `ffmpeg` |
 | `extract-x-video-urls` | Explicit | Extract native MP4/HLS video URLs from X/Twitter posts and articles | Python (stdlib) |
+| `douyin-video-download` | Explicit | Download single Douyin videos as local no-watermark MP4s (SnapAny + direct CDN / `yt-dlp` fallback) | Python (stdlib) |
 | `seedhub` | Explicit | SeedHub cloud-drive & magnet link lookup | Python (`uv`) |
 | `pinme-deploy` | Explicit | One-command static site deployment to PinMe / IPFS | Node / CLI |
 

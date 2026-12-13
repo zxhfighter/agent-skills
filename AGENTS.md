@@ -6,7 +6,7 @@
 
 ```text
 agent-skills/
-├── skills/<skill-name>/          # 28 个自研/定制技能（每个目录含 SKILL.md）
+├── skills/<skill-name>/          # 29 个自研/定制技能（每个目录含 SKILL.md）
 ├── packages/invest_core/         # 投研共享 Python 包（uv workspace 成员）
 ├── scripts/                      # 仓库工程脚本（sync_codex_policy / validate_skills / sync_links）
 ├── docs/                         # 跨宿主适配说明与架构剖析文档

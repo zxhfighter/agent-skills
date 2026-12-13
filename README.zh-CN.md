@@ -66,9 +66,9 @@ uv run --project ~/projects/agent-skills python ~/projects/agent-skills/skills/<
 
 ---
 
-## 技能总览（共 28 个）
+## 技能总览（共 29 个）
 
-为控制 Agent 启动上下文预算，**8 个高频查询类技能**默认自动触发，其余 **20 个重型分析/专项工具技能**在 frontmatter 标为 `disable-model-invocation: true`（同时通过 `scripts/sync_codex_policy.py` 同步生成 `agents/openai.yaml`），需要时显式调用即可。
+为控制 Agent 启动上下文预算，**8 个高频查询类技能**默认自动触发，其余 **21 个重型分析/专项工具技能**在 frontmatter 标为 `disable-model-invocation: true`（同时通过 `scripts/sync_codex_policy.py` 同步生成 `agents/openai.yaml`），需要时显式调用即可。
 
 ### 1. 金融投研与量化分析（16 个 + 共享包 `packages/invest_core`）
 
@@ -91,7 +91,7 @@ uv run --project ~/projects/agent-skills python ~/projects/agent-skills/skills/<
 | `diagnosing-stock-fundamentals` | 显式 | 5 维财务基本面雷达 + 巨潮合规排雷 | `invest_core` |
 | `china-otc-fund-analysis` | 显式 | 场外基金清盘风险筛查与取数 | `INVEST_DATA_DIR` |
 
-### 2. 网页抽取、媒体处理与实用工具（12 个）
+### 2. 网页抽取、媒体处理与实用工具（13 个）
 
 | 技能 | 触发模式 | 职责 | 运行时 |
 | :--- | :---: | :--- | :--- |
@@ -105,6 +105,7 @@ uv run --project ~/projects/agent-skills python ~/projects/agent-skills/skills/<
 | `svg-to-image` | 显式 | 本地 SVG 批量栅格化转 PNG/JPG（CairoSVG） | Python (`uv`) |
 | `cdp-video-verification` | 显式 | CDP 录屏 + 顶栏 HUD 字幕 + TTS 配音验收视频 | Python + `ffmpeg` |
 | `extract-x-video-urls` | 显式 | 提取 X/Twitter 帖子与文章原视频 MP4/HLS 地址 | Python (stdlib) |
+| `douyin-video-download` | 显式 | 抖音单视频无水印 MP4 下载（SnapAny 解析 + CDN 直下 / `yt-dlp` 降级） | Python (stdlib) |
 | `seedhub` | 显式 | SeedHub 影视网盘/磁力链接抓取 | Python (`uv`) |
 | `pinme-deploy` | 显式 | PinMe / IPFS 静态站点一键部署 | Node / CLI |
 
