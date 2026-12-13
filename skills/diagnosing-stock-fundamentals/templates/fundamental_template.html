@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ name }} ({{ symbol }}) 基本面健康度诊断看板</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 28, 48, 0.45);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --accent-yellow: #f59e0b;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 1000px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 24px;
+            margin-bottom: 30px;
+        }
+
+        .company-info h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .company-info p {
+            margin: 8px 0 0 0;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .badge {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge-score {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid var(--accent-blue);
+            color: #60a5fa;
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--accent-red);
+            color: #f87171;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .panel-title {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #60a5fa;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 10px;
+        }
+
+        #radar-chart {
+            width: 100%;
+            height: 320px;
+        }
+
+        .screenshot-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px dashed var(--card-border);
+        }
+
+        .screenshot-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .no-screenshot {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .warning-box h3 {
+            margin: 0 0 10px 0;
+            color: #f87171;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .warning-box ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #fca5a5;
+            font-size: 14px;
+        }
+
+        .warning-box li {
+            margin-bottom: 6px;
+        }
+
+        .bullet-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 18px;
+            top: -2px;
+        }
+
+        .report-section {
+            border-top: 1px solid var(--card-border);
+            padding-top: 24px;
+            margin-top: 30px;
+        }
+
+        .report-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .report-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .report-card:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .report-card-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .report-card-info span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .download-btn {
+            background: var(--accent-blue);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部信息 -->
+        <div class="header">
+            <div class="company-info">
+                <h1>{{ name }} ({{ symbol }})</h1>
+                <p>市场: {{ market }} | 个股基本面多维诊断体检卡</p>
+            </div>
+            <div>
+                {% if is_exploded %}
+                <span class="badge badge-danger">🚨 爆雷预警 (SCORE: {{ score }})</span>
+                {% else %}
+                <span class="badge badge-score">{{ rating }} (SCORE: {{ score }})</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- 官方暴雷/致命警报 -->
+        {% if warnings %}
+        <div class="warning-box">
+            <h3>⚠️ 重大警告与异常指标</h3>
+            <ul>
+                {% for warn in warnings %}
+                <li>{{ warn }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- 主体格栅布局：雷达图 + 网页截图对比 -->
+        <div class="grid-layout">
+            <div class="panel">
+                <h3 class="panel-title">AI 五维诊断雷达</h3>
+                <div id="radar-chart"></div>
+            </div>
+            <div class="panel">
+                <h3 class="panel-title">财经终端原图透视</h3>
+                <div class="screenshot-container">
+                    {% if radar_screenshot %}
+                    <img src="{{ radar_screenshot }}" alt="同花顺财经原图">
+                    {% else %}
+                    <div class="no-screenshot">📷 无财经终端原图截图 (已自动启用纯文本降级模式)</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- 体检诊断建议 -->
+        <div class="grid-layout">
+            <div class="panel">
+                <h3 class="panel-title">体检诊断说明</h3>
+                <ul class="bullet-list">
+                    {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="panel">
+                <h3 class="panel-title">投资操作策源</h3>
+                <p style="font-size: 15px; line-height: 1.8; margin-top: 10px;">{{ advice }}</p>
+                <div style="margin-top: 30px; padding: 15px; background: rgba(59, 130, 246, 0.05); border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.1);">
+                    <strong style="color: #60a5fa; font-size: 14px; display: block; margin-bottom: 6px;">💡 决策共鸣建议：</strong>
+                    <span style="font-size: 13px; color: var(--text-muted); line-height: 1.6; display: block;">
+                        本基本面得分为 <strong>{{ score }}分</strong>。建议结合 <strong>stock-health-check</strong> 九剑技术体检看板。
+                        当“基本面优秀/卓越”且“技术面超跌反弹或放量突破”时，即触发**基本面与技术面共振买入信号**。
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 巨潮官方年报/定期报告链接溯源 -->
+        {% if official_reports %}
+        <div class="report-section">
+            <h3 class="panel-title">证监会官方信披财报权威下载 (巨潮资讯网提供)</h3>
+            <div class="report-links">
+                {% for rep in official_reports %}
+                <a href="{{ rep.pdf_url }}" class="report-card" target="_blank">
+                    <div class="report-card-info">
+                        <h4>{{ rep.title }}</h4>
+                        <span>发布时间: {{ rep.pub_date }}</span>
+                    </div>
+                    <div class="download-btn">📥 阅读 PDF</div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- 页脚 -->
+        <div class="footer">
+            由 OpenClaw AI Agent 猎风者投研套件自动生成 | 生成日期: {{ datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S') }}
+        </div>
+    </div>
+
+    <!-- ECharts 雷达图渲染 -->
+    <script>
+        const chartDom = document.getElementById('radar-chart');
+        const myChart = echarts.init(chartDom, 'dark', { backgroundColor: 'transparent' });
+        
+        const option = {
+            tooltip: {
+                trigger: 'item'
+            },
+            radar: {
+                indicator: [
+                    { name: '盈利能力 (ROE/毛利)', max: 5.0 },
+                    { name: '偿债安全 (负债水平)', max: 5.0 },
+                    { name: '成长质量 (营收/净利)', max: 5.0 },
+                    { name: '估值水位 (PE/PB)', max: 5.0 },
+                    { name: '运营效率 (周转天数)', max: 5.0 }
+                ],
+                shape: 'circle',
+                splitNumber: 5,
+                axisName: {
+                    color: '#9ca3af',
+                    fontSize: 12
+                },
+                splitLine: {
+                    lineStyle: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                },
+                splitArea: {
+                    show: false
+                },
+                axisLine: {
+                    lineStyle: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    }
+                }
+            },
+            series: [
+                {
+                    name: '个股基本面体检',
+                    type: 'radar',
+                    data: [
+                        {
+                            value: [
+                                {{ radar_scores.profitability }},
+                                {{ radar_scores.safety }},
+                                {{ radar_scores.growth }},
+                                {{ radar_scores.valuation }},
+                                {{ radar_scores.efficiency }}
+                            ],
+                            name: '财务因子分值',
+                            symbol: 'none',
+                            itemStyle: {
+                                color: '#3b82f6'
+                            },
+                            areaStyle: {
+                                color: new echarts.graphic.RadialGradient(0.5, 0.5, 1, [
+                                    {
+                                        color: 'rgba(59, 130, 246, 0.6)',
+                                        offset: 0
+                                    },
+                                    {
+                                        color: 'rgba(139, 92, 246, 0.2)',
+                                        offset: 1
+                                    }
+                                ])
+                            },
+                            lineStyle: {
+                                width: 2,
+                                color: '#60a5fa'
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+
+        myChart.setOption(option);
+        
+        // 响应式自适应
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>

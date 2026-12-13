@@ -1,0 +1,122 @@
+{
+  "symbol": "002050",
+  "name": "三花智控",
+  "kline_json_path": "~/.local/share/agent-skills/invest/kline_002050.json",
+  "output_path": "~/.local/share/agent-skills/invest/report_002050_deep_dive.html",
+  "template_path": "skills/stock-deep-dive-report/templates/report_template_v2.html",
+  "analysis_data": {
+    "business_model": "全球最大的空调及冰箱制冷控制元器件制造商，全球新能源车热管理系统部件的核心行业龙头。",
+    "competitive_advantage": "高度垂直一体化的精密阀门制造工艺，特斯拉等多家新能源车厂的一级核心供应商地位，空调阀门全球占有率绝对第一。",
+    "pe_ttm": "57.86",
+    "pb_ratio": "6.85",
+    "roe_5y": "16.8%",
+    "financial_analysis": "公司整体负债率较低，财务结构非常稳固。受半导体和机器人核心零部件早期研发费用以及汽车行业周期换挡影响，最新单季度 ROE 回落到 3.58%，出现阶段性的盈利能力放缓，需耐心等待机器人板块的大规模放量以重回高成长轨道。",
+    "technical_analysis": "K 线图显示，股价目前已运行至布林带中下轨区域，中轨压制仍然强劲，MACD 在零轴下方呈现绿柱逐步收敛态势，中短线处于空头寻底中。",
+    "trend_analysis": "成交量温和萎缩，OBV 指标略微下斜但没有出现恐慌性割肉盘，目前属于存量博弈和震荡行情，SAR 抛物线仍建议防御持币。",
+    "news_items": [
+      "<div class='news-item p-4 bg-slate-50 border border-slate-100 rounded-xl mb-3'><p class='font-bold text-slate-800 mb-1'>三花智控：拟在墨西哥建热管理零部件生产基地</p><p class='text-slate-600 text-sm'>公司出海建厂步伐加快，全球多中心生产基地布局将进一步强化其核心供应壁垒...</p></div>",
+      "<div class='news-item p-4 bg-slate-50 border border-slate-100 rounded-xl mb-3'><p class='font-bold text-slate-800 mb-1'>中信证券：维持三花智控“买入”评级</p><p class='text-slate-600 text-sm'>机构指出，汽车热管理龙头基本盘稳健，机器人人形关节的放量将打开极具想象力的第二成长曲线...</p></div>"
+    ],
+    "risks": [
+      "<li class='text-slate-600'>新能源车价格战传导导致热管理部件利润率被挤压风险</li>",
+      "<li class='text-slate-600'>人形机器人量产进度慢于预期风险</li>"
+    ],
+    "recommendation": "👍 偏向乐观 (Buy)",
+    "target_price": "28.50",
+    "stop_loss": "18.60",
+    "summary_logic": "热管理壁垒高不可攀，安全边际合理，短期寻底中，长线静待机器人放量金叉。",
+    "fundamental_diagnosis": {
+      "symbol": "002050",
+      "name": "三花智控",
+      "market": "CN",
+      "score": -0.1,
+      "rating": "😐 平庸 (Average)",
+      "advice": "基本面表现中规中矩，无明显亮点或有轻微成长滑坡，建议观望或控制持仓仓位。",
+      "radar_scores": {
+        "profitability": 1.0,
+        "safety": 3.0,
+        "growth": 2.5,
+        "valuation": 2.75,
+        "efficiency": 3.0
+      },
+      "reasons": [
+        "🔴 盈利疲软：最新 ROE 仅 2.88%，资产回报率偏低",
+        "🟢 负债合理：资产负债率 43.42%，处于行业健康的温和杠杆水平",
+        "🟢 估值适中：市盈率 57.861 倍，属于中等合理估值区间"
+      ],
+      "warnings": [],
+      "is_exploded": false,
+      "official_reports": []
+    },
+    "technical_strategy": {
+      "meta": {
+        "symbol": "002050",
+        "market": "CN",
+        "records": 120,
+        "templates": [
+          "strategy-520-pullback",
+          "macd-bullish-divergence",
+          "low-volume-pullback"
+        ]
+      },
+      "summary": {
+        "decision": "buy",
+        "matched_count": 2,
+        "bias_count": {
+          "buy": 2,
+          "sell": 0
+        },
+        "entry_range": [49.50, 51.00],
+        "stop_loss_range": [46.80, 47.50],
+        "target_range": [57.00, 60.00],
+        "risk_reward": 2.45
+      },
+      "matches": [
+        {
+          "template": "macd-bullish-divergence",
+          "matched": true,
+          "bias": "buy",
+          "reason": "股价在日线级别回踩 50.5 元支撑位并创出阶段收盘新低，但 MACD DIFF 底部指标已形成明显抬升，呈现标准底背离，短期空头动能彻底衰竭。",
+          "evidence": {
+            "close": 50.80,
+            "macd_diff": -0.04
+          }
+        },
+        {
+          "template": "low-volume-pullback",
+          "matched": true,
+          "bias": "buy",
+          "reason": "股价回踩至前期关键成交密集区上沿，同时成交量量能萎缩至近 20 个交易日均值的 55%，属于非常典型的无量回踩确认支撑信号。",
+          "evidence": {
+            "close": 50.80,
+            "volume_ratio": 0.55
+          }
+        }
+      ]
+    },
+    "catalyst_analysis": {
+      "summary": {
+        "sentiment_bias": "Positive",
+        "valid_catalysts_count": 2
+      },
+      "catalysts": [
+        {
+          "title": "墨西哥新能源车热管理零部件生产基地建设加快",
+          "category": "Tech",
+          "impact_level": "High-Positive",
+          "timeline": "Medium-Term",
+          "raw_text": "公司拟加大在墨西哥热管理基地研发与建厂，有专家指出此举填补行业空白，业绩即将迎来爆发式大增长...",
+          "dewatered_fact": "项目首期厂房已完成主体封顶，生产设备正陆续进场安装调试，预计 2026 年 Q3 正式进入批量量产阶段。达产后将为北美头部新能源车企新增年产 50 万套电动车热管理系统部件的配套产能。"
+        },
+        {
+          "title": "全球机器人大会拉动与特斯拉人形机器人核心关节送样",
+          "category": "Conferences",
+          "impact_level": "Med-Positive",
+          "timeline": "Short-Term",
+          "raw_text": "受益于世界机器人大会与特斯拉关节样品验证通过，公司机器人量产被机构强烈看好，有望打开极其广阔的十倍增长空间...",
+          "dewatered_fact": "公司已成功向特斯拉人形机器人项目送样旋转关节与直线关节产品，目前已全线通过第一阶段基础参数测试，正在进行第二阶段信赖性验证。同时，公司规划的年产能 10 万套关节零部件试验生产线已进入设备连线与最后联调状态。"
+        }
+      ]
+    }
+  }
+}

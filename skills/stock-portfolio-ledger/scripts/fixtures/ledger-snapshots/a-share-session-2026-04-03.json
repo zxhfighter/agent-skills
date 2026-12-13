@@ -1,0 +1,130 @@
+{
+  "exchange_rates": {
+    "HKD_TO_CNY": 0.9,
+    "USD_TO_CNY": 7.0
+  },
+  "portfolio": {
+    "holdings": [
+      {
+        "证券代码": "600001",
+        "证券名称": "A股强势",
+        "持仓数量": 100,
+        "成本价": 8,
+        "market": "CN"
+      },
+      {
+        "证券代码": "600002",
+        "证券名称": "A股横盘",
+        "持仓数量": 50,
+        "成本价": 10,
+        "market": "CN"
+      },
+      {
+        "证券代码": "00700",
+        "证券名称": "港股回调",
+        "持仓数量": 10,
+        "成本价": 15,
+        "market": "HK"
+      },
+      {
+        "证券代码": "AAPL",
+        "证券名称": "美股隐藏",
+        "持仓数量": 5,
+        "成本价": 100,
+        "market": "US"
+      }
+    ]
+  },
+  "period_info": {
+    "date": "2026-04-03",
+    "label": "A股交易时段",
+    "market_dates": {
+      "CN": "2026-04-03",
+      "HK": "2026-04-03",
+      "US": "2026-04-02",
+      "FUND": "2026-04-02"
+    },
+    "show_markets": [
+      "CN",
+      "HK"
+    ],
+    "us_status": "（隔夜）"
+  },
+  "quotes": {
+    "600001": {
+      "Symbol": "600001",
+      "Current": 10.5,
+      "PrevClose": 10
+    },
+    "600002": {
+      "Symbol": "600002",
+      "Current": 10.05,
+      "PrevClose": 10
+    },
+    "00700": {
+      "Symbol": "00700",
+      "Current": 18,
+      "PrevClose": 20
+    }
+  },
+  "expected_output": {
+    "summary": {
+      "date": "2026-04-03",
+      "period": "A股交易时段",
+      "total_pnl_cny": 34.5,
+      "exchange_rates": {
+        "HKD_TO_CNY": 0.9,
+        "USD_TO_CNY": 7.0
+      },
+      "market_dates": {
+        "CN": "2026-04-03",
+        "HK": "2026-04-03",
+        "US": "2026-04-02",
+        "FUND": "2026-04-02"
+      }
+    },
+    "markets": {
+      "CN": {
+        "name": "A股",
+        "date": "2026-04-03",
+        "status": "",
+        "pnl": 52.5,
+        "pnl_cny": 52.5,
+        "unit": "元",
+        "holdings": [
+          {
+            "name": "A股强势",
+            "today_pnl": 50.0,
+            "today_pct": 5.000000000000004,
+            "total_pct": 31.25,
+            "comment": "大涨"
+          },
+          {
+            "name": "A股横盘",
+            "today_pnl": 2.5000000000000355,
+            "today_pct": 0.49999999999998934,
+            "total_pct": 0.5000000000000115,
+            "comment": "横盘"
+          }
+        ]
+      },
+      "HK": {
+        "name": "港股",
+        "date": "2026-04-03",
+        "status": "",
+        "pnl": -20.0,
+        "pnl_cny": -18.0,
+        "unit": "港元",
+        "holdings": [
+          {
+            "name": "港股回调",
+            "today_pnl": -20.0,
+            "today_pct": -9.999999999999998,
+            "total_pct": 19.999999999999996,
+            "comment": "大跌"
+          }
+        ]
+      }
+    }
+  }
+}

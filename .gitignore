@@ -1,0 +1,38 @@
+# OS & Editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Python
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Node / JS
+node_modules/
+**/node_modules/
+dist/
+!skills/pinme-deploy/tests/fixtures/**/dist/
+
+# Secrets, sessions & runtime artifacts
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+output/
+outputs/
+**/output/
+**/outputs/
+tmp/
+**/tmp/
+tmp-eval-output/
+**/tmp-eval-output/
+cache/
+logs/

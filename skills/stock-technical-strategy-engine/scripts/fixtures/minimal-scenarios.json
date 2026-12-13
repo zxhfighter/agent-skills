@@ -1,0 +1,69 @@
+[
+  {
+    "name": "520-pullback",
+    "symbol": "600519",
+    "expected_decision": "buy",
+    "expected_templates": ["strategy-520-pullback"],
+    "data": [
+      {"Date": "2026-01-01", "Close": 10.0, "MA5": 9.8, "MA20": 9.2, "ATR": 0.30},
+      {"Date": "2026-01-02", "Close": 10.2, "MA5": 10.0, "MA20": 9.3, "ATR": 0.30},
+      {"Date": "2026-01-03", "Close": 10.5, "MA5": 10.2, "MA20": 9.5, "ATR": 0.31},
+      {"Date": "2026-01-04", "Close": 10.7, "MA5": 10.4, "MA20": 9.7, "ATR": 0.31},
+      {"Date": "2026-01-05", "Close": 10.6, "MA5": 10.5, "MA20": 9.9, "ATR": 0.30},
+      {"Date": "2026-01-06", "Close": 10.55, "MA5": 10.52, "MA20": 10.0, "ATR": 0.29}
+    ]
+  },
+  {
+    "name": "double-bottom-breakout",
+    "symbol": "300750",
+    "expected_decision": "buy",
+    "expected_templates": ["double-bottom-breakout"],
+    "data": [
+      {"Date": "2026-02-01", "Low": 10.4, "High": 10.9, "Close": 10.7, "Volume": 120},
+      {"Date": "2026-02-02", "Low": 10.1, "High": 10.7, "Close": 10.4, "Volume": 130},
+      {"Date": "2026-02-03", "Low": 9.8, "High": 10.4, "Close": 10.0, "Volume": 180},
+      {"Date": "2026-02-04", "Low": 10.0, "High": 10.8, "Close": 10.6, "Volume": 140},
+      {"Date": "2026-02-05", "Low": 10.3, "High": 11.0, "Close": 10.9, "Volume": 150},
+      {"Date": "2026-02-06", "Low": 10.1, "High": 10.7, "Close": 10.4, "Volume": 120},
+      {"Date": "2026-02-07", "Low": 9.85, "High": 10.5, "Close": 10.1, "Volume": 110},
+      {"Date": "2026-02-08", "Low": 10.2, "High": 11.2, "Close": 11.1, "Volume": 240}
+    ]
+  },
+  {
+    "name": "volume-stagnation",
+    "symbol": "002594",
+    "expected_decision": "sell",
+    "expected_templates": ["volume-stagnation"],
+    "data": [
+      {"Date": "2026-06-01", "Open": 10.1, "High": 10.3, "Close": 10.2, "Volume": 100},
+      {"Date": "2026-06-02", "Open": 10.2, "High": 10.5, "Close": 10.4, "Volume": 105},
+      {"Date": "2026-06-03", "Open": 10.4, "High": 10.8, "Close": 10.7, "Volume": 110},
+      {"Date": "2026-06-04", "Open": 10.72, "High": 11.1, "Close": 10.74, "Volume": 210}
+    ]
+  },
+  {
+    "name": "platform-breakout",
+    "symbol": "603690",
+    "expected_decision": "buy",
+    "expected_templates": ["platform-breakout"],
+    "data": [
+      {"Date": "2026-08-01", "Open": 10.0, "High": 10.2, "Low": 9.9, "Close": 10.05, "Volume": 100},
+      {"Date": "2026-08-02", "Open": 10.05, "High": 10.22, "Low": 9.98, "Close": 10.10, "Volume": 102},
+      {"Date": "2026-08-03", "Open": 10.08, "High": 10.18, "Low": 10.0, "Close": 10.12, "Volume": 96},
+      {"Date": "2026-08-04", "Open": 10.1, "High": 10.21, "Low": 10.02, "Close": 10.11, "Volume": 101},
+      {"Date": "2026-08-05", "Open": 10.12, "High": 10.24, "Low": 10.05, "Close": 10.13, "Volume": 98},
+      {"Date": "2026-08-06", "Open": 10.15, "High": 10.55, "Low": 10.12, "Close": 10.50, "Volume": 140}
+    ]
+  },
+  {
+    "name": "hammer-reversal",
+    "symbol": "300581",
+    "expected_decision": "buy",
+    "expected_templates": ["hammer-reversal"],
+    "data": [
+      {"Date": "2026-10-01", "Open": 10.8, "High": 10.9, "Low": 10.4, "Close": 10.5, "Volume": 130},
+      {"Date": "2026-10-02", "Open": 10.5, "High": 10.55, "Low": 10.0, "Close": 10.1, "Volume": 140},
+      {"Date": "2026-10-03", "Open": 10.05, "High": 10.12, "Low": 9.45, "Close": 10.02, "Volume": 180}
+    ]
+  }
+]

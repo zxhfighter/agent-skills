@@ -1,0 +1,164 @@
+{
+  "exchange_rates": {
+    "HKD_TO_CNY": 0.88,
+    "USD_TO_CNY": 6.9
+  },
+  "portfolio": {
+    "holdings": [
+      {
+        "证券代码": "600010",
+        "证券名称": "A股延续",
+        "持仓数量": 100,
+        "成本价": 9,
+        "market": "CN"
+      },
+      {
+        "证券代码": "00941",
+        "证券名称": "港股平稳",
+        "持仓数量": 10,
+        "成本价": 20,
+        "market": "HK"
+      },
+      {
+        "证券代码": "AAPL",
+        "证券名称": "美股回撤",
+        "持仓数量": 5,
+        "成本价": 100,
+        "market": "US"
+      },
+      {
+        "证券代码": "005827",
+        "证券名称": "基金回撤",
+        "持仓数量": 100,
+        "成本价": 1,
+        "market": "FUND"
+      }
+    ]
+  },
+  "period_info": {
+    "date": "2026-02-23",
+    "label": "盘前",
+    "market_dates": {
+      "CN": "2026-02-14",
+      "HK": "2026-02-23",
+      "US": "2026-02-23",
+      "FUND": "2026-02-14"
+    },
+    "show_markets": [
+      "CN",
+      "HK",
+      "US",
+      "FUND"
+    ],
+    "us_status": "（隔夜）"
+  },
+  "quotes": {
+    "600010": {
+      "Symbol": "600010",
+      "Current": 9.9,
+      "PrevClose": 9
+    },
+    "00941": {
+      "Symbol": "00941",
+      "Current": 20.2,
+      "PrevClose": 20
+    },
+    "AAPL": {
+      "Symbol": "AAPL",
+      "Current": 97,
+      "PrevClose": 100
+    },
+    "005827": {
+      "Symbol": "005827",
+      "Current": 0.9,
+      "PrevClose": 1
+    }
+  },
+  "expected_output": {
+    "summary": {
+      "date": "2026-02-23",
+      "period": "盘前",
+      "total_pnl_cny": -101.74,
+      "exchange_rates": {
+        "HKD_TO_CNY": 0.88,
+        "USD_TO_CNY": 6.9
+      },
+      "market_dates": {
+        "CN": "2026-02-14",
+        "HK": "2026-02-23",
+        "US": "2026-02-23",
+        "FUND": "2026-02-14"
+      }
+    },
+    "markets": {
+      "CN": {
+        "name": "A股",
+        "date": "2026-02-14",
+        "status": "（数据截至 2026-02-14·休市中，未计入当日盈亏）",
+        "pnl": 90.0,
+        "pnl_cny": 90.0,
+        "unit": "元",
+        "holdings": [
+          {
+            "name": "A股延续",
+            "today_pnl": 90.0,
+            "today_pct": 10.0,
+            "total_pct": 10.0,
+            "comment": "大涨"
+          }
+        ]
+      },
+      "HK": {
+        "name": "港股",
+        "date": "2026-02-23",
+        "status": "",
+        "pnl": 2.0,
+        "pnl_cny": 1.76,
+        "unit": "港元",
+        "holdings": [
+          {
+            "name": "港股平稳",
+            "today_pnl": 2.0,
+            "today_pct": 1.0,
+            "total_pct": 1.0,
+            "comment": "横盘"
+          }
+        ]
+      },
+      "US": {
+        "name": "美股",
+        "date": "2026-02-23",
+        "status": "（隔夜）",
+        "pnl": -15.0,
+        "pnl_cny": -103.5,
+        "unit": "美元",
+        "holdings": [
+          {
+            "name": "美股回撤",
+            "today_pnl": -15.0,
+            "today_pct": -3.0,
+            "total_pct": -3.0,
+            "comment": "下跌"
+          }
+        ]
+      },
+      "FUND": {
+        "name": "基金",
+        "date": "2026-02-14",
+        "status": "（数据截至 2026-02-14·休市中，未计入当日盈亏）",
+        "pnl": -10.0,
+        "pnl_cny": -10.0,
+        "unit": "元",
+        "holdings": [
+          {
+            "name": "基金回撤",
+            "today_pnl": -10.0,
+            "today_pct": -10.0,
+            "total_pct": -10.0,
+            "comment": "大跌"
+          }
+        ]
+      }
+    }
+  }
+}

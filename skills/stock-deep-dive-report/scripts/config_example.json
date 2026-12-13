@@ -1,0 +1,23 @@
+{
+  "symbol": "600519",
+  "name": "贵州茅台",
+  "kline_json_path": "/tmp/kline_600519.json",
+  "output_path": "/tmp/report_600519.html",
+  "template_path": "../templates/report_template_v2.html",
+  "analysis_data": {
+    "business_model": "高端白酒酿造与销售",
+    "competitive_advantage": "品牌壁垒、定价权、渠道优势",
+    "pe_ttm": "28.5",
+    "pb_ratio": "8.2",
+    "roe_5y": "32.5%",
+    "financial_analysis": "公司营收持续增长，毛利率稳定在90%以上...",
+    "technical_analysis": "K线呈现上升趋势，MACD金叉...",
+    "trend_analysis": "成交量配合股价上涨，趋势健康...",
+    "news_items": "<div class='news-item'><p>2024年Q3营收同比增长15%</p></div>",
+    "risks": "<li>消费降级风险</li><li>政策风险</li>",
+    "recommendation": "买入",
+    "target_price": "2200",
+    "stop_loss": "1600",
+    "summary_logic": "长期看好，短期注意回调风险"
+  }
+}

@@ -1,0 +1,70 @@
+[project]
+name = "agent-skills"
+version = "0.1.0"
+description = "Personal cross-agent skills repository (agentskills.io & Agent Plugin compatible)"
+requires-python = ">=3.13"
+dependencies = [
+    "invest-core",
+    "requests>=2.31.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.2.2",
+    "rich>=13.0.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "jinja2>=3.1.6",
+    "curl-cffi>=0.15.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+invest = [
+    "pandas>=2.2.1",
+    "numpy>=1.26.0",
+    "yfinance>=1.2.2",
+    "tvscreener>=0.1.0",
+    "mplfinance>=0.9.6",
+]
+media = [
+    "edge-tts>=7.2.8",
+    "pydub>=0.25.0",
+    "pillow>=11.0.0",
+    "cairosvg>=2.7.0",
+]
+youtube = [
+    "youtube-transcript-api>=1.0.3",
+]
+web = [
+    "playwright>=1.58.0",
+    "cloudscraper>=1.2.71",
+    "python-slugify>=8.0.0",
+]
+social = [
+    "telethon>=1.43.1",
+    "python-socks[asyncio]>=2.8.1",
+    "socksio>=1.0.0",
+]
+ai = [
+    "openai>=2.0.0",
+    "google-genai>=0.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+all = [
+    "agent-skills[invest,media,youtube,web,social,ai,dev]",
+]
+
+[tool.uv.workspace]
+members = ["packages/invest_core"]
+
+[tool.uv.sources]
+invest-core = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages/invest_core/tests", "skills"]
+addopts = "--import-mode=importlib"
+markers = [
+    "integration: 集成测试，真实调用外部接口（需要网络，使用 -m integration 运行）",
+]

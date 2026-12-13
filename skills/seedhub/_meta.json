@@ -1,0 +1,10 @@
+{
+  "owner": "CaliCastle",
+  "slug": "seedhub",
+  "displayName": "SeedHub",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1735689600000,
+    "commit": "https://github.com/CaliCastle/seedhub-cli"
+  }
+}

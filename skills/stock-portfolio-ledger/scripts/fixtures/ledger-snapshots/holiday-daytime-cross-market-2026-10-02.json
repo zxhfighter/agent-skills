@@ -1,0 +1,164 @@
+{
+  "exchange_rates": {
+    "HKD_TO_CNY": 0.91,
+    "USD_TO_CNY": 7.1
+  },
+  "portfolio": {
+    "holdings": [
+      {
+        "证券代码": "600111",
+        "证券名称": "A股休市回看",
+        "持仓数量": 100,
+        "成本价": 10,
+        "market": "CN"
+      },
+      {
+        "证券代码": "00883",
+        "证券名称": "港股走强",
+        "持仓数量": 20,
+        "成本价": 12,
+        "market": "HK"
+      },
+      {
+        "证券代码": "MSFT",
+        "证券名称": "美股持平",
+        "持仓数量": 3,
+        "成本价": 50,
+        "market": "US"
+      },
+      {
+        "证券代码": "005000",
+        "证券名称": "基金小涨",
+        "持仓数量": 200,
+        "成本价": 1,
+        "market": "FUND"
+      }
+    ]
+  },
+  "period_info": {
+    "date": "2026-02-14",
+    "label": "非交易日",
+    "market_dates": {
+      "CN": "2026-02-14",
+      "HK": "2026-02-13",
+      "US": "2026-02-13",
+      "FUND": "2026-02-14"
+    },
+    "show_markets": [
+      "CN",
+      "HK",
+      "US",
+      "FUND"
+    ],
+    "us_status": "（隔夜）"
+  },
+  "quotes": {
+    "600111": {
+      "Symbol": "600111",
+      "Current": 9.8,
+      "PrevClose": 10
+    },
+    "00883": {
+      "Symbol": "00883",
+      "Current": 12.6,
+      "PrevClose": 12
+    },
+    "MSFT": {
+      "Symbol": "MSFT",
+      "Current": 50,
+      "PrevClose": 50
+    },
+    "005000": {
+      "Symbol": "005000",
+      "Current": 1.01,
+      "PrevClose": 1
+    }
+  },
+  "expected_output": {
+    "summary": {
+      "date": "2026-02-14",
+      "period": "非交易日",
+      "total_pnl_cny": -18.0,
+      "exchange_rates": {
+        "HKD_TO_CNY": 0.91,
+        "USD_TO_CNY": 7.1
+      },
+      "market_dates": {
+        "CN": "2026-02-14",
+        "HK": "2026-02-13",
+        "US": "2026-02-13",
+        "FUND": "2026-02-14"
+      }
+    },
+    "markets": {
+      "CN": {
+        "name": "A股",
+        "date": "2026-02-14",
+        "status": "",
+        "pnl": -20.0,
+        "pnl_cny": -20.0,
+        "unit": "元",
+        "holdings": [
+          {
+            "name": "A股休市回看",
+            "today_pnl": -20.0,
+            "today_pct": -2.0,
+            "total_pct": -2.0,
+            "comment": "下跌"
+          }
+        ]
+      },
+      "HK": {
+        "name": "港股",
+        "date": "2026-02-13",
+        "status": "（数据截至 2026-02-13·休市中，未计入当日盈亏）",
+        "pnl": 12.0,
+        "pnl_cny": 10.92,
+        "unit": "港元",
+        "holdings": [
+          {
+            "name": "港股走强",
+            "today_pnl": 12.0,
+            "today_pct": 5.0,
+            "total_pct": 5.0,
+            "comment": "大涨"
+          }
+        ]
+      },
+      "US": {
+        "name": "美股",
+        "date": "2026-02-13",
+        "status": "（隔夜·数据截至 2026-02-13·休市中，未计入当日盈亏）",
+        "pnl": 0.0,
+        "pnl_cny": 0.0,
+        "unit": "美元",
+        "holdings": [
+          {
+            "name": "美股持平",
+            "today_pnl": 0.0,
+            "today_pct": 0.0,
+            "total_pct": 0.0,
+            "comment": "横盘"
+          }
+        ]
+      },
+      "FUND": {
+        "name": "基金",
+        "date": "2026-02-14",
+        "status": "",
+        "pnl": 2.0,
+        "pnl_cny": 2.0,
+        "unit": "元",
+        "holdings": [
+          {
+            "name": "基金小涨",
+            "today_pnl": 2.0,
+            "today_pct": 1.0,
+            "total_pct": 1.0,
+            "comment": "横盘"
+          }
+        ]
+      }
+    }
+  }
+}

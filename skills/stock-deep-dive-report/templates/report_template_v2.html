@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>__REPORT_SYMBOL__ __REPORT_NAME__ 深度投研报告 V2.3 - Redhood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body { background-color: #f0f2f5; color: #1e293b; }
+        .card { background: white; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); padding: 2.5rem; margin-bottom: 2.5rem; border: 1px solid #e2e8f0; }
+        h1, h2, h3 { color: #0f172a; }
+        .section-title { border-left: 6px solid #3b82f6; padding-left: 1rem; margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 800; }
+        .metric-card { background: #f8fafc; padding: 1.25rem; border-radius: 12px; border: 1px solid #f1f5f9; text-align: center; }
+        .bullish { color: #dc2626; font-weight: 700; }
+        .bearish { color: #16a34a; font-weight: 700; }
+        .news-link { color: #3b82f6; text-decoration: underline; font-weight: 500; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .pb-10 { padding-bottom: 2.5rem; }
+        .pl-12 { padding-left: 3rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mt-20 { margin-top: 5rem; }
+        .mr-4 { margin-right: 1rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .max-w-7xl { max-width: 80rem; }
+        .max-w-none { max-width: none; }
+        .text-center { text-align: center; }
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+        .font-medium { font-weight: 500; }
+        .font-bold { font-weight: 700; }
+        .font-black { font-weight: 900; }
+        .font-serif { font-family: Georgia, Cambria, "Times New Roman", Times, serif; }
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+        .leading-relaxed { line-height: 1.75; }
+        .leading-loose { line-height: 2; }
+        .text-white { color: #fff; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-500 { color: #64748b; }
+        .text-slate-600 { color: #475569; }
+        .text-slate-800 { color: #1e293b; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-blue-600 { color: #2563eb; }
+        .text-blue-800 { color: #1e40af; }
+        .text-blue-900 { color: #1e3a8a; }
+        .text-indigo-800 { color: #3730a3; }
+        .text-indigo-900 { color: #312e81; }
+        .text-green-400 { color: #4ade80; }
+        .text-red-600 { color: #dc2626; }
+        .text-red-800 { color: #991b1b; }
+        .bg-white { background: #fff; }
+        .bg-blue-50 { background: #eff6ff; }
+        .bg-indigo-50 { background: #eef2ff; }
+        .bg-red-50 { background: #fef2f2; }
+        .bg-slate-900 { background: #0f172a; }
+        .border { border: 1px solid #e2e8f0; }
+        .border-l { border-left: 1px solid #334155; }
+        .border-slate-200 { border-color: #e2e8f0; }
+        .border-slate-700 { border-color: #334155; }
+        .border-blue-100 { border-color: #dbeafe; }
+        .border-indigo-100 { border-color: #e0e7ff; }
+        .border-red-100 { border-color: #fee2e2; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+        .overflow-hidden { overflow: hidden; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .top-0 { top: 0; }
+        .right-0 { right: 0; }
+        .z-10 { z-index: 10; }
+        .opacity-10 { opacity: 0.1; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        .gap-10 { gap: 2.5rem; }
+        .gap-12 { gap: 3rem; }
+        .prose p { margin: 0; }
+        .chart-fallback { height: 850px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border: 1px dashed #94a3b8; border-radius: 8px; padding: 2rem; text-align: left; }
+        .chart-fallback-content { max-width: 640px; width: 100%; }
+        .chart-fallback h3 { margin: 0 0 1rem; font-size: 1.5rem; color: #0f172a; }
+        .chart-fallback p { margin: 0 0 0.75rem; color: #475569; line-height: 1.7; }
+        .chart-fallback ul { margin: 1rem 0 0; padding-left: 1.25rem; color: #475569; }
+        .chart-fallback li { margin-bottom: 0.5rem; }
+        @media (min-width: 768px) {
+            .md\:p-12 { padding: 3rem; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .md\:col-span-2 { grid-column: span 2 / span 2; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 text-center bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <h1 class="text-5xl font-black mb-4">__REPORT_NAME__ (__REPORT_SYMBOL__) 深度投研会诊报告</h1>
+            <div class="flex justify-center items-center space-x-4 text-slate-500 font-medium">
+                <span>📅 更新时间: __REPORT_UPDATE_TIME__</span>
+                <span>|</span>
+                <span>🎯 投资评级: <span class="text-blue-600">__REPORT_RECOMMENDATION__</span></span>
+            </div>
+        </header>
+
+        <!-- 巨潮官方合规排雷警告 Banner 占位符 -->
+        __CNINFO_WARNING_WIDGET__
+
+        <!-- 1. 业务基石 -->
+        <section class="card">
+            <h2 class="section-title">1. 公司概况与商业模式</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-800">【商业模式核心】</h3>
+                    <p class="text-slate-600 leading-loose">__REPORT_BUSINESS_MODEL__</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-800">【核心壁垒】</h3>
+                    <p class="text-slate-600 leading-loose">__REPORT_COMPETITIVE_ADVANTAGE__</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 基本面仪表盘 (升级为左右双栏, 引入财务诊断得分雷达图) -->
+        <section class="card">
+            <h2 class="section-title">2. 基本面深度分析</h2>
+            <div class="grid md:grid-cols-5 gap-10">
+                <!-- 左边栏：核心指标与文字诊断 -->
+                <div class="md:col-span-3">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="metric-card"><p class="text-sm text-slate-400 mb-1">市盈率 (PE TTM)</p><p class="text-2xl font-black text-slate-800">__REPORT_PE_TTM__</p></div>
+                        <div class="metric-card"><p class="text-sm text-slate-400 mb-1">市净率 (PB)</p><p class="text-2xl font-black text-slate-800">__REPORT_PB_RATIO__</p></div>
+                        <div class="metric-card"><p class="text-sm text-slate-400 mb-1">ROE (5Y Avg)</p><p class="text-2xl font-black text-slate-800">__REPORT_ROE_5Y__</p></div>
+                        <div class="metric-card"><p class="text-sm text-slate-400 mb-1">财务诊断等级</p><p class="text-xl font-bold text-blue-600 mb-1" style="line-height: 2rem;">__REPORT_SCORE_BADGE__</p></div>
+                    </div>
+                    <div class="prose max-w-none text-slate-600 leading-relaxed">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">【基本面深度剖析】</h3>
+                        <p>__REPORT_FINANCIAL_ANALYSIS__</p>
+                    </div>
+                </div>
+                <!-- 右边栏：ECharts 财务诊断雷达图 -->
+                <div class="md:col-span-2 flex items-center justify-center bg-slate-50 rounded-xl border border-slate-100 p-4 relative">
+                    <div id="radar-chart" style="height: 380px; width: 100%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 三窗联动 K 线图 (含布林带) -->
+        <section class="card">
+            <h2 class="section-title">3. 可视化技术图表 (K线 + 布林带 + 交易量 + MACD)</h2>
+            <div id="kline-chart" style="height: 850px; width: 100%; border-radius: 8px;"></div>
+        </section>
+
+        <!-- 4. 九剑指标深度透视 -->
+        <section class="card">
+            <h2 class="section-title">4. 技术面多维分析 (九剑指标)</h2>
+            <div class="grid md:grid-cols-2 gap-8 mb-6">
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                    <h3 class="font-bold text-blue-900 mb-4 flex items-center">📈 指标解读 (RSI, KDJ, BOLL)</h3>
+                    <p class="text-blue-800 leading-relaxed">__REPORT_TECHNICAL_ANALYSIS__</p>
+                </div>
+                <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                    <h3 class="font-bold text-indigo-900 mb-4 flex items-center">🧭 趋势与量价 (OBV, SAR, ATR)</h3>
+                    <p class="text-indigo-800 leading-relaxed">__REPORT_TREND_ANALYSIS__</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 实时资讯与舆情 -->
+        <section class="card">
+            <h2 class="section-title">5. 消息面与舆情分析 (附链接)</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                __REPORT_NEWS_ITEMS__
+            </div>
+        </section>
+
+        <!-- 6. 风险红区 -->
+        <section class="card">
+            <h2 class="section-title">6. 风险因素与敏感性评估</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <ul class="space-y-3">
+                    __REPORT_RISKS__
+                </ul>
+                <div class="bg-red-50 p-6 rounded-xl border border-red-100 flex items-center justify-center">
+                    <div class="text-center">
+                        <p class="text-red-800 font-bold mb-2">综合风险评分</p>
+                        <p class="text-5xl font-black text-red-600">Medium</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 个人持仓会诊与对账建议 -->
+        __PORTFOLIO_ADVICE_WIDGET__
+
+        <!-- 7. 终极实战策略 -->
+        <section class="card bg-slate-900 text-white overflow-hidden relative">
+            <div class="absolute top-0 right-0 p-8 opacity-10">
+                <svg width="200" height="200" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <h2 class="text-3xl font-black mb-10 text-white flex items-center">
+                <span class="mr-4">💡</span> 7. 投资建议与实战策略
+            </h2>
+            <div class="grid md:grid-cols-3 gap-12 relative z-10">
+                <div class="space-y-6">
+                    <div><p class="text-slate-400 text-xs uppercase font-black mb-1">建议评级</p><p class="text-4xl font-black text-blue-400">__REPORT_RECOMMENDATION__</p></div>
+                    <div><p class="text-slate-400 text-xs uppercase font-black mb-1">建议买入价</p><p class="text-4xl font-black text-amber-400">__REPORT_ENTRY_PRICE__</p></div>
+                    <div><p class="text-slate-400 text-xs uppercase font-black mb-1">目标价 / 止盈</p><p class="text-4xl font-black text-green-400">__REPORT_TARGET_PRICE__</p></div>
+                    <div><p class="text-slate-400 text-xs uppercase font-black mb-1">止损位</p><p class="text-4xl font-black text-red-400">__REPORT_STOP_LOSS__</p></div>
+                </div>
+                <div class="md:col-span-2 flex flex-col justify-center border-l border-slate-700 pl-12">
+                    __TECHNICAL_STRATEGY_DECISION_WIDGET__
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-20 text-center text-slate-400 text-xs pb-10">
+            <p>本报告由 Redhood AI 基于 OpenClaw 技能库实时生成。数据版权归属相关交易所。股市有风险，入市须谨慎。</p>
+        </footer>
+    </div>
+
+    <script>
+        const rawData = Array.isArray(__KLINE_DATA_JSON__) ? __KLINE_DATA_JSON__ : [];
+
+        function renderChartFallback(title, description, items) {
+            const container = document.getElementById('kline-chart');
+            const listHtml = items.map(function(item) {
+                return '<li>' + item + '</li>';
+            }).join('');
+            container.innerHTML = `
+                <div class="chart-fallback">
+                    <div class="chart-fallback-content">
+                        <h3>${title}</h3>
+                        <p>${description}</p>
+                        <ul>${listHtml}</ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateMA(dayCount, data) {
+            var result = [];
+            for (var i = 0, len = data.length; i < len; i++) {
+                if (i < dayCount) { result.push('-'); continue; }
+                var sum = 0;
+                for (var j = 0; j < dayCount; j++) { sum += Number(data[i - j].Close); }
+                result.push((sum / dayCount).toFixed(2));
+            }
+            return result;
+        }
+
+        function calculateBOLL(n, k, data) {
+            let mb = [], up = [], dn = [];
+            for (let i = 0, len = data.length; i < len; i++) {
+                if (i < n - 1) {
+                    mb.push('-'); up.push('-'); dn.push('-');
+                    continue;
+                }
+                let slice = data.slice(i - n + 1, i + 1);
+                let sum = slice.reduce(function(a, b){ return a + Number(b.Close); }, 0);
+                let mean = sum / n;
+                let variance = slice.reduce(function(a, b){ return a + Math.pow(Number(b.Close) - mean, 2); }, 0) / n;
+                let std = Math.sqrt(variance);
+                mb.push(mean.toFixed(2));
+                up.push((mean + k * std).toFixed(2));
+                dn.push((mean - k * std).toFixed(2));
+            }
+            return { mb: mb, up: up, dn: dn };
+        }
+
+        function calculateMACD(data) {
+            let ema12 = [], ema26 = [], diff = [], dea = [], macd = [];
+            let k12 = 2 / 13, k26 = 2 / 27, k9 = 2 / 10;
+            data.forEach(function(item, i) {
+                let close = Number(item.Close);
+                if (i === 0) {
+                    ema12[i] = close;
+                    ema26[i] = close;
+                    dea[i] = 0;
+                } else {
+                    ema12[i] = close * k12 + ema12[i - 1] * (1 - k12);
+                    ema26[i] = close * k26 + ema26[i - 1] * (1 - k26);
+                }
+                diff[i] = Number((ema12[i] - ema26[i]).toFixed(3));
+                dea[i] = i > 0 ? Number((diff[i] * k9 + dea[i - 1] * (1 - k9)).toFixed(3)) : 0;
+                macd[i] = Number((2 * (diff[i] - dea[i])).toFixed(3));
+            });
+            return { diff: diff, dea: dea, macd: macd };
+        }
+
+        if (!rawData.length) {
+            renderChartFallback(
+                'K 线数据暂不可用',
+                '当前报告保留完整文字分析，并将图表区域切换为稳定降级模式。',
+                [
+                    '请确认 kline_json_path 指向有效 JSON 文件。',
+                    '若上游行情技能失败，可稍后重试数据抓取。',
+                    '其余基本面、技术面和风险结论仍可继续阅读。'
+                ]
+            );
+        } else if (typeof echarts === 'undefined') {
+            renderChartFallback(
+                '图表资源加载失败',
+                '当前环境无法访问 ECharts CDN，报告已自动切换为文字版图表说明。',
+                [
+                    'HTML 主体内容已完整生成，不影响文字阅读。',
+                    '如需交互图表，请在可联网环境重新打开报告。',
+                    '可考虑后续将前端依赖改为本地静态资源。'
+                ]
+            );
+        } else {
+            const dates = rawData.map(function(item){ return item.Date; });
+            const values = rawData.map(function(item){ return [Number(item.Open), Number(item.Close), Number(item.Low), Number(item.High)]; });
+            const volumes = rawData.map(function(item, i) {
+                return [i, Number(item.Volume), Number(item.Open) > Number(item.Close) ? 1 : -1];
+            });
+            const bollData = calculateBOLL(20, 2, rawData);
+            const macdData = calculateMACD(rawData);
+            const chart = echarts.init(document.getElementById('kline-chart'));
+            const option = {
+                backgroundColor: '#fff',
+                tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+                legend: { data: ['K线', 'MA5', 'MA30', 'MB(中轨)', 'UP(上轨)', 'DN(下轨)'], top: 10 },
+                grid: [
+                    { left: '8%', right: '5%', height: '55%', top: '8%' },
+                    { left: '8%', right: '5%', top: '68%', height: '12%' },
+                    { left: '8%', right: '5%', top: '83%', height: '10%' }
+                ],
+                xAxis: [
+                    { type: 'category', data: dates, boundaryGap: false },
+                    { type: 'category', gridIndex: 1, data: dates, boundaryGap: false, axisLabel: { show: false } },
+                    { type: 'category', gridIndex: 2, data: dates, boundaryGap: false, axisLabel: { show: false } }
+                ],
+                yAxis: [
+                    { scale: true },
+                    { gridIndex: 1, axisLabel: { show: false } },
+                    { gridIndex: 2, axisLabel: { show: false } }
+                ],
+                dataZoom: [{ type: 'inside', xAxisIndex: [0, 1, 2], start: 80, end: 100 }, { show: true, xAxisIndex: [0, 1, 2], type: 'slider', bottom: '2%', start: 80, end: 100 }],
+                series: [
+                    { name: 'K线', type: 'candlestick', data: values, itemStyle: { color: '#f5222d', color0: '#52c41a' } },
+                    { name: 'MA5', type: 'line', data: calculateMA(5, rawData), smooth: true },
+                    { name: 'MA30', type: 'line', data: calculateMA(30, rawData), smooth: true },
+                    { name: 'MB(中轨)', type: 'line', data: bollData.mb, smooth: true, lineStyle: { type: 'dotted' } },
+                    { name: 'UP(上轨)', type: 'line', data: bollData.up, smooth: true },
+                    { name: 'DN(下轨)', type: 'line', data: bollData.dn, smooth: true },
+                    { name: 'Vol', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: volumes, itemStyle: { color: function(p) { return p.data[2] > 0 ? '#52c41a' : '#f5222d'; } } },
+                    { name: 'MACD', type: 'bar', xAxisIndex: 2, yAxisIndex: 2, data: macdData.macd, itemStyle: { color: function(p) { return p.data >= 0 ? '#f5222d' : '#52c41a'; } } },
+                    { name: 'DIFF', type: 'line', xAxisIndex: 2, yAxisIndex: 2, data: macdData.diff },
+                    { name: 'DEA', type: 'line', xAxisIndex: 2, yAxisIndex: 2, data: macdData.dea }
+                ]
+            };
+            chart.setOption(option);
+            window.addEventListener('resize', function() {
+                chart.resize();
+            });
+        }
+
+        // 五维财务雷达图渲染 (仅在雷达数据有效时渲染)
+        const radarScores = Array.isArray(__RADAR_SCORES_JSON__) ? __RADAR_SCORES_JSON__ : [];
+        const radarContainer = document.getElementById('radar-chart');
+        
+        if (radarScores.length === 5 && radarContainer) {
+            const radarChart = echarts.init(radarContainer);
+            const radarOption = {
+                title: {
+                    text: '💡 基本面财务雷达体检',
+                    left: 'center',
+                    top: '2%',
+                    textStyle: { fontSize: 16, color: '#1e293b', fontWeight: 'bold' }
+                },
+                tooltip: { trigger: 'item' },
+                radar: {
+                    indicator: [
+                        { name: '盈利能力', max: 5.0 },
+                        { name: '偿债安全', max: 5.0 },
+                        { name: '成长质量', max: 5.0 },
+                        { name: '估值水位', max: 5.0 },
+                        { name: '运营效率', max: 5.0 }
+                    ],
+                    center: ['50%', '55%'],
+                    radius: '65%',
+                    shape: 'circle',
+                    splitArea: {
+                        areaStyle: {
+                            color: ['#f8fafc', '#eff6ff', '#e0e7ff', '#eef2ff'],
+                            shadowColor: 'rgba(0, 0, 0, 0.02)',
+                            shadowBlur: 10
+                        }
+                    },
+                    axisLine: { lineStyle: { color: '#cbd5e1' } },
+                    splitLine: { lineStyle: { color: '#e2e8f0' } },
+                    axisName: { color: '#475569', fontWeight: 'bold', fontSize: 12 }
+                },
+                series: [{
+                    name: '财务体检评分',
+                    type: 'radar',
+                    data: [{
+                        value: radarScores,
+                        name: '综合体检得分',
+                        symbol: 'circle',
+                        symbolSize: 6,
+                        itemStyle: { color: '#3b82f6' },
+                        areaStyle: { color: 'rgba(59, 130, 246, 0.25)' },
+                        lineStyle: { width: 2, color: '#3b82f6' }
+                    }]
+                }]
+            };
+            radarChart.setOption(radarOption);
+            window.addEventListener('resize', function() {
+                radarChart.resize();
+            });
+        } else if (radarContainer) {
+            // 如果数据无效，隐藏右侧雷达图框以保持完美向后兼容
+            radarContainer.parentElement.style.display = 'none';
+            // 调整左侧栏的列宽为满宽以适应布局
+            const leftCol = document.querySelector('.md\\:col-span-3');
+            if (leftCol) {
+                leftCol.classList.remove('md:col-span-3');
+                leftCol.classList.add('md:col-span-5');
+            }
+        }
+    </script>
+</body>
+</html>

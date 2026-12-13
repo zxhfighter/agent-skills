@@ -1,0 +1,7 @@
+{
+  "name": "stock-kline-echarts",
+  "description": "使用 ECharts 渲染股票 K 线图的技能。支持 K 线 + MA 均线 + 布林带 + 成交量 + MACD 的多窗联动图表，交互性强、文件体积小。支持多种数据获取方式，方便被其他技能调用。",
+  "version": "1.2.0",
+  "author": "猎风者",
+  "tags": ["stock", "kline", "chart", "echarts", "technical analysis", "candlestick", "MA", "Bollinger Bands", "MACD", "volume"]
+}

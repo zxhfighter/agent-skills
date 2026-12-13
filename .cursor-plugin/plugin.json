@@ -1,0 +1,19 @@
+{
+  "name": "zxh-skills",
+  "displayName": "zxh-skills",
+  "version": "0.1.0",
+  "description": "Personal deterministic Agent Skills collection: quantitative investment pipelines, TTS/OCR/media utilities, and web extraction.",
+  "author": {
+    "name": "zxhfighter"
+  },
+  "license": "MIT",
+  "category": "productivity",
+  "tags": [
+    "invest",
+    "tts",
+    "ocr",
+    "svg",
+    "web"
+  ],
+  "skills": "./skills/"
+}
