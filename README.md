@@ -1,124 +1,126 @@
 # agent-skills
 
-个人跨 Agent 纯技能仓库（兼容 Antigravity、Claude Code、Codex、Cursor），遵循 [Agent Skills (`agentskills.io`)](https://agentskills.io) 一级扁平规范与 [Agent Plugin](https://agent-plugins.org) 清单标准。
+**English** | [简体中文](./README.zh-CN.md)
+
+A personal cross-agent skills repository compatible with **Antigravity**, **Claude Code**, **Codex**, and **Cursor**, following the flat [Agent Skills (`agentskills.io`)](https://agentskills.io) layout and [Agent Plugin](https://agent-plugins.org) manifest specification.
 
 ---
 
-## 快速安装与初始化
+## Quick Start
 
-### 1. 初始化 Python 虚拟环境（`uv`）
+### 1. Initialize the Python Virtual Environment (`uv`)
 
 ```bash
 cd ~/projects/agent-skills
 uv sync --extra all
 ```
 
-`packages/invest_core` 会作为 uv workspace 包自动以 editable 模式安装，所有投研技能可直接 `from invest_core import ...`。
+`packages/invest_core` is installed automatically in editable mode as a `uv` workspace member, so every investment skill can import directly from `invest_core`.
 
-### 2. 配置外部个人数据路径
+### 2. Configure External Personal Data Paths
 
-个人持仓与账本数据与本代码仓解耦，默认位于 `~/.local/share/agent-skills/invest`。`invest_core` 按以下优先级解析配置（任意工作目录均生效）：
+Personal portfolio holdings and ledgers are kept strictly outside this Git repository, defaulting to `~/.local/share/agent-skills/invest`. `invest_core` resolves configuration from any working directory in the following precedence order:
 
-**CLI 显式参数 > 进程环境变量（`INVEST_DATA_DIR` / `INVEST_*`） > 仓库根目录 `.env` > 默认路径**
+**Explicit CLI flags > Process environment variables (`INVEST_DATA_DIR`, `INVEST_*`, `PORTFOLIO_GIST_*`) > Repo-root `.env` > Defaults**
 
 ```bash
 cp .env.example .env
-# 按需编辑 .env 中的 INVEST_DATA_DIR 及第三方 API 密钥
+# Edit .env to configure INVEST_DATA_DIR, optional PORTFOLIO_GIST_ID, and third-party API keys
 ```
 
-### 3. 从任意工作目录执行脚本
+### 3. Run Scripts From Any Working Directory
 
-推荐以完整本地 checkout 作为共享运行时，在任意目录均可通过 `--project` 调用（将 `~/projects/agent-skills` 替换为实际检出路径）：
+Use a full local checkout as the shared runtime and invoke scripts from any directory via `uv run --project` (replace `~/projects/agent-skills` with your checkout path):
 
 ```bash
 uv run --project ~/projects/agent-skills python ~/projects/agent-skills/skills/<skill-name>/scripts/<script>.py
 ```
 
-### 4. 接入到 Agent 客户端
+### 4. Connect to Agent Clients
 
-- **标准 `skills` CLI（按需勾选）**：
+- **Standard `skills` CLI (interactive selection)**:
   ```bash
   npx skills add ~/projects/agent-skills
   ```
-- **Antigravity 插件模式**：
+- **Antigravity plugin mode**:
   ```bash
   agy plugin install ~/projects/agent-skills
   ```
-- **本地声明式软链同步（保护第三方同名软链，自动清理失效/旧 `ali-openclaw` 软链）**：
+- **Declarative local symlink sync** (protects conflicting third-party symlinks by default; prunes stale or legacy `ali-openclaw` links):
   ```bash
   uv run python scripts/sync_links.py --target gemini --dry-run
   uv run python scripts/sync_links.py --target gemini
-  # 支持 --target gemini|claude|codex|cursor|all；仅在显式传 --force 时接管第三方同名软链
+  # Supports --target gemini|claude|codex|cursor|all; pass --force only to replace conflicting third-party symlinks
   ```
 
-#### 跨宿主接入速查
+#### Cross-Host Quick Reference
 
-| 宿主客户端 | 推荐安装入口 | 作用域 | 显式调用方式 | 显式-only 策略来源 |
+| Client | Recommended Install Entry | Scope | Explicit Invocation | Explicit-Only Policy Source |
 | :--- | :--- | :--- | :--- | :--- |
-| **Antigravity** | `sync_links.py --target gemini` 或 `agy plugin install ~/projects/agent-skills` | `~/.gemini/config/skills` 或插件 | `/<skill-name>` 或 `/zxh-skills:<skill-name>` | `SKILL.md` (`disable-model-invocation: true`) |
-| **Claude Code** | `sync_links.py --target claude` 或 `npx skills add` | `~/.claude/skills` | `/<skill-name>` | `SKILL.md` (`disable-model-invocation: true`) |
+| **Antigravity** | `sync_links.py --target gemini` or `agy plugin install ~/projects/agent-skills` | `~/.gemini/config/skills` or plugin | `/<skill-name>` or `/zxh-skills:<skill-name>` | `SKILL.md` (`disable-model-invocation: true`) |
+| **Claude Code** | `sync_links.py --target claude` or `npx skills add` | `~/.claude/skills` | `/<skill-name>` | `SKILL.md` (`disable-model-invocation: true`) |
 | **Codex** | `sync_links.py --target codex` | `~/.codex/skills` | `$<skill-name>` | `skills/<name>/agents/openai.yaml` (`allow_implicit_invocation: false`) |
-| **Cursor** | `.cursor-plugin/plugin.json` 或 `sync_links.py --target cursor` | 插件 / `~/.cursor/skills` | `/<skill-name>` | `SKILL.md` (`disable-model-invocation: true`) |
+| **Cursor** | `.cursor-plugin/plugin.json` or `sync_links.py --target cursor` | Plugin / `~/.cursor/skills` | `/<skill-name>` | `SKILL.md` (`disable-model-invocation: true`) |
 
-更多 Antigravity 宿主约定见 [docs/harness/antigravity.md](./docs/harness/antigravity.md)。历史迁移前的 178 技能剖析文档归档于 [docs/skills-architecture-report/](./docs/skills-architecture-report/00-总览与Agent无缝接入指南.md)。
-
----
-
-## 技能总览（共 28 个）
-
-为控制 Agent 启动上下文预算，**8 个高频查询类技能**默认自动触发，其余 **20 个重型分析/专项工具技能**在 frontmatter 标为 `disable-model-invocation: true`（同时通过 `scripts/sync_codex_policy.py` 同步生成 `agents/openai.yaml`），需要时显式调用即可。
-
-### 1. 金融投研与量化分析（16 个 + 共享包 `packages/invest_core`）
-
-| 技能 | 触发模式 | 职责 | 依赖关系 |
-| :--- | :---: | :--- | :--- |
-| `stock-realtime-quote` | 自动 | A/港/美股与基金实时报价 | `invest_core` |
-| `stock-historical-kline` | 自动 | 日/周/月历史 K 线抓取与缓存 | `invest_core` |
-| `stock-indicators-lake` | 自动 | 9 大技术指标统一宽表计算 | `invest_core` |
-| `stock-market-sentiment` | 自动 | A/港/美主要指数盘面情绪 | `invest_core` |
-| `stock-realtime-map` | 自动 | 东方财富实时行业板块热力图 | `invest_core` |
-| `stock-portfolio-ledger` | 自动 | 跨市场持仓对账、盈亏核算与 Gist 同步 | `invest_core` + `INVEST_DATA_DIR` |
-| `stock-daily-review` | 显式 | 盘后多维度综合复盘报告 | `invest_core` + `stock-portfolio-ledger` |
-| `stock-deep-dive-report` | 显式 | 机构级个股深度研报 HTML 生成 | `invest_core` + `stock-indicators-lake` |
-| `stock-health-check` | 显式 | 9 指标综合技术面体检与评分 | `invest_core` |
-| `stock-kline-echarts` | 显式 | ECharts 交互式 K 线 HTML 图表 | `invest_core` |
-| `stock-technical-strategy-engine` | 显式 | 规则化买卖区、背离与策略复盘引擎 | `invest_core` |
-| `stock-daytime-scanner` | 显式 | A 股盘中 5 分钟 K 线 T+0/反 T 信号扫描 | `invest_core` |
-| `stock-catalyst-analyzer` | 显式 | 个股新闻/公告催化剂去水与影响评级 | `invest_core` |
-| `stock-tv-screener` | 显式 | TradingView 跨市场多字段量化选股 | `tvscreener` |
-| `diagnosing-stock-fundamentals` | 显式 | 5 维财务基本面雷达 + 巨潮合规排雷 | `invest_core` |
-| `china-otc-fund-analysis` | 显式 | 场外基金清盘风险筛查与取数 | `INVEST_DATA_DIR` |
-
-### 2. 网页抽取、媒体处理与实用工具（12 个）
-
-| 技能 | 触发模式 | 职责 | 运行时 |
-| :--- | :---: | :--- | :--- |
-| `web-to-markdown` | 自动 | 域名路由转 Markdown（Jina / `cuimp` TLS 伪装 / Stealth 覆盖微信·知乎·飞书） | Node.js (`npm install` 按需) |
-| `youtube-transcript` | 自动 | YouTube 多语言字幕拉取（含 RapidAPI 降级） | Python (`uv`) |
-| `volc-tts` | 显式 | 火山引擎 TTS 语音合成 | Python (`uv`) |
-| `edge-tts` | 显式 | 微软 Edge TTS 中文播客/文章配音 | Python (`uv`) |
-| `paddleocr-doc-parsing` | 显式 | PaddleOCR API 扫描件/PDF 版面解析转 Markdown | Python (`uv`) |
-| `telegram-chat-exporter` | 显式 | Telethon 群聊导出与投研信号提取 | Python (`uv`) |
-| `svg-painter` | 显式 | Obsidian 原生内联 SVG 概念/架构插画 | Python (`uv`) |
-| `svg-to-image` | 显式 | 本地 SVG 批量栅格化转 PNG/JPG（CairoSVG） | Python (`uv`) |
-| `cdp-video-verification` | 显式 | CDP 录屏 + 顶栏 HUD 字幕 + TTS 配音验收视频 | Python + ffmpeg |
-| `extract-x-video-urls` | 显式 | 提取 X/Twitter 帖子与文章原视频 MP4/HLS 地址 | Python (stdlib) |
-| `seedhub` | 显式 | SeedHub 影视网盘/磁力链接抓取 | Python (`uv`) |
-| `pinme-deploy` | 显式 | PinMe / IPFS 静态站点一键部署 | Node / CLI |
+For Antigravity-specific harness conventions, see [docs/harness/antigravity.md](./docs/harness/antigravity.md). Pre-migration architecture notes for the legacy 178-skill repository are archived in [docs/skills-architecture-report/](./docs/skills-architecture-report/00-总览与Agent无缝接入指南.md).
 
 ---
 
-## 日常维护命令
+## Skills Catalog (28 Total)
+
+To keep agent startup context lean, **8 high-frequency query skills** are enabled for automatic model invocation, while the remaining **20 heavy analysis / specialized utility skills** set `disable-model-invocation: true` in `SKILL.md` frontmatter (and mirror `allow_implicit_invocation: false` to `agents/openai.yaml` via `scripts/sync_codex_policy.py`) for explicit invocation on demand.
+
+### 1. Quantitative Investing & Market Analysis (16 Skills + Shared `packages/invest_core`)
+
+| Skill | Trigger | Responsibility | Dependencies |
+| :--- | :---: | :--- | :--- |
+| `stock-realtime-quote` | Auto | Real-time quotes for A-shares, HK stocks, US stocks, and funds | `invest_core` |
+| `stock-historical-kline` | Auto | Daily/weekly/monthly historical K-line fetching with local cache | `invest_core` |
+| `stock-indicators-lake` | Auto | Unified wide table across 9 technical indicator families | `invest_core` |
+| `stock-market-sentiment` | Auto | Major index monitor for A-shares, HK, and US markets | `invest_core` |
+| `stock-realtime-map` | Auto | Real-time industry sector heatmap (Eastmoney) | `invest_core` |
+| `stock-portfolio-ledger` | Auto | Cross-market portfolio reconciliation, P&L accounting, and optional Gist sync | `invest_core` + `INVEST_DATA_DIR` |
+| `stock-daily-review` | Explicit | Multi-dimensional post-market daily review report | `invest_core` + `stock-portfolio-ledger` |
+| `stock-deep-dive-report` | Explicit | Institutional-style single-stock deep-dive HTML report generator | `invest_core` + `stock-indicators-lake` |
+| `stock-health-check` | Explicit | 9-indicator technical health check and scoring | `invest_core` |
+| `stock-kline-echarts` | Explicit | Interactive ECharts K-line HTML chart renderer | `invest_core` |
+| `stock-technical-strategy-engine` | Explicit | Rule-based buy/sell zones, divergence detection, and strategy review engine | `invest_core` |
+| `stock-daytime-scanner` | Explicit | A-share intraday 5-minute K-line T+0 / Reverse-T signal scanner | `invest_core` |
+| `stock-catalyst-analyzer` | Explicit | Stock news/announcement catalyst de-watering and impact rating | `invest_core` |
+| `stock-tv-screener` | Explicit | TradingView multi-market quantitative stock screener | `tvscreener` |
+| `diagnosing-stock-fundamentals` | Explicit | 5-dimension fundamental financial radar + CNINFO compliance screening | `invest_core` |
+| `china-otc-fund-analysis` | Explicit | China OTC fund liquidation risk screening and NAV/AUM lookup | `INVEST_DATA_DIR` |
+
+### 2. Web Extraction, Media Processing & Utilities (12 Skills)
+
+| Skill | Trigger | Responsibility | Runtime |
+| :--- | :---: | :--- | :--- |
+| `web-to-markdown` | Auto | Domain-routed URL-to-Markdown (`r.jina.ai` / `cuimp` TLS impersonation / Stealth for WeChat, Zhihu, Feishu) | Node.js (`npm install` on demand) |
+| `youtube-transcript` | Auto | Multi-language YouTube subtitle & transcript fetcher (with RapidAPI fallback) | Python (`uv`) |
+| `volc-tts` | Explicit | Volcengine TTS speech synthesis | Python (`uv`) |
+| `edge-tts` | Explicit | Microsoft Edge TTS Chinese podcast & article narration | Python (`uv`) |
+| `paddleocr-doc-parsing` | Explicit | PaddleOCR API layout parsing for scans/PDFs to Markdown | Python (`uv`) |
+| `telegram-chat-exporter` | Explicit | Telethon group chat export and research signal extraction | Python (`uv`) |
+| `svg-painter` | Explicit | Native inline SVG conceptual/architecture illustrations for Obsidian | Python (`uv`) |
+| `svg-to-image` | Explicit | Batch local SVG rasterization to PNG/JPG (CairoSVG) | Python (`uv`) |
+| `cdp-video-verification` | Explicit | CDP screen recording + top HUD captions + TTS narrated verification videos | Python + `ffmpeg` |
+| `extract-x-video-urls` | Explicit | Extract native MP4/HLS video URLs from X/Twitter posts and articles | Python (stdlib) |
+| `seedhub` | Explicit | SeedHub cloud-drive & magnet link lookup | Python (`uv`) |
+| `pinme-deploy` | Explicit | One-command static site deployment to PinMe / IPFS | Node / CLI |
+
+---
+
+## Maintenance Commands
 
 ```bash
-# 1. 同步 Codex 显式调用策略（skills/*/agents/openai.yaml）
+# 1. Sync Codex explicit-only policies (skills/*/agents/openai.yaml)
 uv run python scripts/sync_codex_policy.py
 
-# 2. 全量技能健康检查（frontmatter、无脏目录、无旧路径泄露、策略一致）
+# 2. Validate repository health (YAML frontmatter, clean boundaries, no leaked paths, policy sync)
 uv run python scripts/validate_skills.py
 
-# 3. 运行离线单元测试
+# 3. Run offline unit tests
 uv run pytest -m "not integration"
 ```
 
-未修改的第三方外部套件（如 `baoyu-skills`、`gstack`、`obsidian-skills`、`pstack`、`bruce-drawio`）不再囤积于本仓库，按需查看 [scripts/install_external.sh](./scripts/install_external.sh) 从上游安装。
+Unmodified third-party skill suites (such as `baoyu-skills`, `gstack`, `obsidian-skills`, `pstack`, `bruce-drawio`) are not vendored here; see [scripts/install_external.sh](./scripts/install_external.sh) to install them from upstream on demand.
